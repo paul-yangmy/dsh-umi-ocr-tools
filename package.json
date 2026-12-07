@@ -1,0 +1,51 @@
+{
+  "name": "dsh-umi-ocr-tools",
+  "version": "0.2.0",
+  "description": "Umi-OCR tools for DeepSeek Harness: OCR images and PDFs with the bundled Umi-OCR 2.1.5 runtime, export searchable PDF, read or generate QR codes.",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib",
+    "umi-ocr",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "dsh",
+    "ocr",
+    "umi-ocr",
+    "pdf",
+    "qr-code"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/paul-yangmy/dsh-umi-ocr-tools.git"
+  },
+  "scripts": {
+    "test": "node test/smoke.mjs"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@deepseek-ai/schemastery": "^3.18.1"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,6 @@
+# dsh-umi-ocr-tools bundle patch
+# 纯工具型插件：只往 Harness 注册 ocr_* 工具，不替换任何内置模型适配器。
+
+- insert:
+    - id: dsh-umi-ocr-tools
+      name: "dsh-umi-ocr-tools"

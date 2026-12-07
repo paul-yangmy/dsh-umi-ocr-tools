@@ -2,11 +2,11 @@
 
 DSH 的 Umi-OCR 工具插件。需要读截图、扫描件、PDF 的时候，直接调用这里的 `ocr_*` 工具，由本地 [Umi-OCR](https://github.com/hiroi-sora/Umi-OCR) 出文字。
 
-**npm 包内自带 Umi-OCR 2.1.5 运行时**（`umi-ocr/`，约 156 MB），装完插件就能 OCR，不需要另外安装 Umi-OCR。
+**npm 包内自带 Umi-OCR 2.1.5 运行时**（`umi-ocr/`，安装后约 255 MB，压缩包 139 MB），装完插件就能 OCR，不需要另外安装 Umi-OCR。
 
 ## 致谢与合规
 
-- OCR 能力来自 [hiroi-sora/Umi-OCR](https://github.com/hiroi-sora/Umi-OCR)，以 MIT 许可证发布，版权归 hiroi-sora 与贡献者。本包附带的是官方 2.1.5 RapidOCR 发行版，代码未做改动，只多放了一份默认配置文件（打开 HTTP 服务，监听 `127.0.0.1:1224`）。
+- OCR 能力来自 [hiroi-sora/Umi-OCR](https://github.com/hiroi-sora/Umi-OCR)，以 MIT 许可证发布，版权归 hiroi-sora 与贡献者。本包附带的是官方 2.1.5 RapidOCR 发行版，代码未做改动；首次启动时插件会写一份最小配置，打开 HTTP 服务并监听 `127.0.0.1:1224`。
 - 完整许可全文在 `umi-ocr/License`；随包分发的 Python、PySide2/Qt、PyMuPDF、RapidOCR-json 等组件的许可证与位置见 [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)。
 - 其中 **PyMuPDF 是 AGPL-3.0**。再次分发或对外提供服务前，请自己确认 AGPL 义务，或者改用商业授权。
 - 本插件自身以 MIT 发布，见 [LICENSE](LICENSE)。
@@ -31,16 +31,11 @@ DSH 的 Umi-OCR 工具插件。需要读截图、扫描件、PDF 的时候，直
 | `ocr_options` | 查看可用识别语言/模型和全部参数（排版解析、忽略区域等） |
 | `ocr_server` | 查询 / 启动 / 停止本地 Umi-OCR |
 
-## 用哪份 Umi-OCR
+## Umi-OCR 从哪来
 
-插件按下面的顺序找可执行文件，找到第一个能用的：
+插件自带运行时，位置是包内的 `umi-ocr/`，默认就用这一份，不需要另外安装 Umi-OCR。启动时带 `--hide` 隐藏窗口，HTTP 服务监听 `127.0.0.1:1224`。
 
-1. 配置项 `umiOcrPath` 指定的路径；
-2. 环境变量 `UMI_OCR_EXE`；
-3. 包内自带的 `umi-ocr/Umi-OCR.exe`；
-4. 常见安装位置（`E:/Umi-OCR`、`D:/Umi-OCR`、`C:/Program Files/Umi-OCR`）。
-
-本机已有 Umi-OCR 也能用：把 `umiOcrPath` 指过去即可。HTTP 端口默认探测 `1224`（包内配置就是这个）和 `2169`。
+要换成分开维护的版本，把 `umiOcrPath` 指向那个 `Umi-OCR.exe`，或者设环境变量 `UMI_OCR_EXE`；这两项优先于包内自带的一份。
 
 ## 两种后端
 
@@ -62,8 +57,8 @@ DSH 的 Umi-OCR 工具插件。需要读截图、扫描件、PDF 的时候，直
 
 ```yaml
 dsh-umi-ocr-tools:
-  umiOcrPath: ""                        # 留空则用包内自带的运行时，其次环境变量和常见安装路径
-  baseURL: ""                           # 留空则自动探测 1224 / 2169
+  umiOcrPath: ""                        # 留空则用包内自带的 umi-ocr/Umi-OCR.exe
+  baseURL: ""                           # 留空则用 http://127.0.0.1:1224
   mode: auto                            # auto | http | cli
   autoStart: true                       # 服务没起时自动拉起
   startTimeoutMs: 40000                 # 等待启动就绪的上限
@@ -89,7 +84,7 @@ dsh-umi-ocr-tools:
 # 从 npm 安装（自带 Umi-OCR 运行时，推荐）
 dsh plugin --profile web add dsh-umi-ocr-tools
 
-# 从 GitHub 或本地源码安装（需要自己准备 Umi-OCR）
+# 从 GitHub 或本地源码安装（仓库里同样带运行时）
 dsh plugin --profile web add github:paul-yangmy/dsh-umi-ocr-tools
 dsh plugin --profile web add D:/project/dsh-plugin/dsh-umi-ocr-tools
 ```

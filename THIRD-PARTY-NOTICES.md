@@ -2,7 +2,7 @@
 
 本仓库的 npm 包（`dsh-umi-ocr-tools`）**附带 Umi-OCR 官方发行版 2.1.5 的 Windows 运行时**，位于 `umi-ocr/` 目录，让插件装完即可用，不需要另外安装 Umi-OCR。
 
-我们对 Umi-OCR 的代码不做任何修改，只额外放了一份默认配置文件 `umi-ocr/UmiOCR-data/.settings`（打开本机 HTTP 服务，监听 `127.0.0.1:1224`）。
+我们对 Umi-OCR 的代码不做任何修改。首次启动时插件会在 `umi-ocr/UmiOCR-data/.settings` 写一份最小配置（打开本机 HTTP 服务，监听 `127.0.0.1:1224`）；包内不预置这个文件。
 
 ## Umi-OCR
 

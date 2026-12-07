@@ -1,6 +1,6 @@
 {
   "name": "dsh-umi-ocr-tools",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "description": "Umi-OCR tools for DeepSeek Harness: OCR images and PDFs with the bundled Umi-OCR 2.1.5 runtime, export searchable PDF, read or generate QR codes.",
   "license": "MIT",
   "type": "module",

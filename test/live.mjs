@@ -9,10 +9,10 @@ import { createTools } from "../lib/tools.js";
 
 const enabled = process.env.UMI_LIVE === "1";
 const config = {
-  baseURL: process.env.UMI_BASE_URL ?? "http://127.0.0.1:2169",
-  umiOcrPath: process.env.UMI_OCR_EXE ?? "E:/Umi-OCR/Umi-OCR.exe",
+  baseURL: process.env.UMI_BASE_URL ?? "",
+  umiOcrPath: process.env.UMI_OCR_EXE ?? "",
   mode: "http",
-  autoStart: false,
+  autoStart: true,
   timeoutMs: 120000,
   language: "简体中文",
   maxSideLen: 1024,
@@ -31,12 +31,13 @@ if (!enabled) {
   process.exit(0);
 }
 
-const base = await client.resolveBaseURL();
+const base = (await client.resolveBaseURL()) ?? (await client.ensureServer().catch(() => ""));
 if (!base) {
   console.log("SKIP: Umi-OCR HTTP 服务不可用");
   process.exit(0);
 }
 console.log("Umi-OCR:", base);
+assert.ok(client.exePath().includes("umi-ocr"), "应解析到包内自带的运行时");
 
 const image = "D:/project/dsh-plugin/dsh-umi-ocr-vision/test/ocr-test.png";
 assert.ok(existsSync(image), "缺少测试图片");

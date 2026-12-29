@@ -4,6 +4,14 @@ DSH 的 Umi-OCR 工具插件。需要读截图、扫描件、PDF 的时候，直
 
 **npm 包内自带 Umi-OCR 2.1.5 运行时**（`umi-ocr/`，安装后约 255 MB，压缩包 139 MB），装完插件就能 OCR，不需要另外安装 Umi-OCR。
 
+## 适配的 DSH 版本
+
+当前版本 0.3.0 面向 **DSH 0.4.0-rc.1**，`package.json` 用 `engines.dsh: "^0.4.0-rc.1"` 声明兼容范围；旧版 DSH 会在加载时拒绝它。
+
+- 工具定义遵循 0.4 的严格输出契约：返回值必须完整通过 `output.schema`，不再带值为 `undefined` 的字段；参数 Schema 改用 0.4 支持的关键字（例如 `oneOf`，不再用 `anyOf`）。
+- 相对路径通过 0.4 的 `ctx.workingDirectory.ensure(agent, signal)` 解析，和工作区当前目录保持一致，不再直接读会话头里可能过期的 `cwd`。
+- 工具执行时把 `exec.signal` 传到 HTTP 请求、文档轮询、导出下载和命令行结果等待；调用方取消后，请求会尽快结束。
+
 ## 致谢与合规
 
 - OCR 能力来自 [hiroi-sora/Umi-OCR](https://github.com/hiroi-sora/Umi-OCR)，以 MIT 许可证发布，版权归 hiroi-sora 与贡献者。本包附带的是官方 2.1.5 RapidOCR 发行版，代码未做改动；首次启动时插件会写一份最小配置，打开 HTTP 服务并监听 `127.0.0.1:1224`。
@@ -97,9 +105,12 @@ dsh plugin --profile web add D:/project/dsh-plugin/dsh-umi-ocr-tools
 node --check lib/umi-ocr-client.js
 node --check lib/tools.js
 node --check lib/index.js
-node test/smoke.mjs          # 不需要 Umi-OCR 在运行
-UMI_LIVE=1 node test/live.mjs # 需要 Umi-OCR 已启动，真机跑一遍
+node test/smoke.mjs          # 工具契约、Schema、解析、取消信号；不需要 Umi-OCR 在运行
+UMI_LIVE=1 node test/live.mjs # 真机跑图片、PDF、二维码和命令行 OCR
+node test/dsh04-compat.mjs   # 用已安装的 DSH 0.4 工具管线验证注册、输出校验、工作目录与取消信号
 ```
+
+`dsh04-compat.mjs` 会自动从 `npm root -g` 找 `@deepseek-ai/dsh`；找不到时设置 `DSH_PACKAGE_DIR` 指向那个目录，否则测试会跳过。
 
 `umi-ocr/` 目录是 Umi-OCR 官方发行版的副本，本仓库只为开箱即用而附带，不对其中的文件做修改。
 
